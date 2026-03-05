@@ -1,0 +1,214 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "height": 20,
+
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+
+  "modules-left": ["custom/clock", "tray", "hyprland/window", "custom/next-meeting", "custom/weather"],
+  "modules-center": ["hyprland/workspaces", "custom/update", "custom/screenrecording-indicator", "custom/idle-indicator", "custom/notification-silencing-indicator"],
+  "modules-right": [
+    "custom/ip-combined",
+    "custom/vpn-location",
+    "cpu",
+    "memory",
+    "disk",
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "battery"
+  ],
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "1": "<span color='#e67e80'>α</span>",
+      "2": "<span color='#e69875'>β</span>",
+      "3": "<span color='#dbbc7f'>γ</span>",
+      "4": "<span color='#a7c080'>δ</span>",
+      "5": "<span color='#83c092'>ε</span>",
+      "6": "<span color='#7fbbb3'>ζ</span>",
+      "7": "<span color='#d699b6'>η</span>",
+      "8": "<span color='#e67e80'>θ</span>",
+      "9": "<span color='#e69875'>ι</span>"
+    },
+    "ignore-workspaces": ["[7-9]", "1[0-9]"],
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": []
+    }
+  },
+
+  "hyprland/window": {
+    "format": "󰄛 {initialTitle}",
+    "max-length": 40
+  },
+
+  "custom/power": {
+    "format": "",
+    "on-click": "omarchy-menu system",
+    "tooltip-format": "Power Menu"
+  },
+
+  "custom/update": {
+    "format": "",
+    "exec": "omarchy-update-available",
+    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+    "tooltip-format": "Omarchy update available",
+    "signal": 7,
+    "interval": 3600
+  },
+
+  "cpu": {
+    "interval": 5,
+    "format": "󰍛 {usage}%",
+    "on-click": "$TERMINAL -e btop"
+  },
+
+  "custom/clock": {
+    "exec": "$HOME/.config/waybar/scripts/dual-clock.sh",
+    "return-type": "json",
+    "interval": 30
+  },
+
+  "network": {
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format": "{icon}",
+    "format-wifi": "{icon} {essid}",
+    "format-ethernet": "󰈀 Ethernet",
+    "format-disconnected": "󰤮",
+    "tooltip-format-wifi": "{essid} ({frequency} GHz)",
+    "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "spacing": 1,
+    "on-click": "omarchy-launch-wifi"
+  },
+
+  "battery": {
+    "format": "{capacity}% {icon}",
+    "format-icons": {
+      "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "format-full": "󰁹",
+    "interval": 5,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "tooltip": false
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "󰂲 Off",
+    "format-connected": " {device_alias}",
+    "tooltip-format": "{num_connections} connected\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "kitty --class=Bluetui -e bluetui"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 0%",
+    "format-icons": {
+      "headphone": "󰋋",
+      "hands-free": "󰋎",
+      "headset": "󰋎",
+      "phone": "󰏲",
+      "portable": "󰏲",
+      "car": "󰄋",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "on-click-right": "pavucontrol -t 3",
+    "on-click": "pactl -- set-sink-mute 0 toggle",
+    "tooltip": true,
+    "tooltip-format": "Volume: {volume}%"
+  },
+
+  "custom/screenrecording-indicator": {
+    "on-click": "omarchy-cmd-screenrecord",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "signal": 8,
+    "return-type": "json"
+  },
+  "custom/idle-indicator": {
+    "on-click": "omarchy-toggle-idle",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/idle.sh",
+    "signal": 9,
+    "return-type": "json"
+  },
+  "custom/notification-silencing-indicator": {
+    "on-click": "omarchy-toggle-notification-silencing",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/notification-silencing.sh",
+    "signal": 10,
+    "return-type": "json"
+  },
+  "tray": {
+    "icon-size": 12,
+    "spacing": 12
+  },
+
+  "memory": {
+    "format": "󰍛 {percentage}%",
+    "interval": 2,
+    "on-click": "$TERMINAL -e btop"
+  },
+
+  "custom/weather": {
+    "format": "{}°",
+    "tooltip": true,
+    "interval": 60,
+    "exec": "wttrbar --nerd --location ",
+    "return-type": "json"
+  },
+
+  "mpris": {
+    "format": "{player_icon} {artist} - {title}",
+    "format-paused": "{status_icon} <i>{artist} - {title}</i>",
+    "player-icons": {
+      "default": " ",
+      "mpv": " "
+    },
+    "status-icons": {
+      "paused": "<span size='larger'></span>"
+    },
+    "max-length": 50
+  },
+
+  "disk": {
+    "interval": 30,
+    "format": "󰋊 {percentage_used}%",
+    "path": "/",
+    "tooltip-format": "Used: {used} / Total: {total} Free: {free}"
+  },
+
+  "custom/ip-combined": {
+    "exec": "$HOME/.config/waybar/scripts/ip-combined.sh",
+    "return-type": "json",
+    "interval": 30
+  },
+
+  "custom/vpn-location": {
+    "exec": "$HOME/.config/waybar/scripts/vpn-location.sh",
+    "return-type": "json",
+    "interval": 30
+  },
+
+  "custom/next-meeting": {
+    "exec": "$HOME/.config/waybar/scripts/next-meeting.py",
+    "return-type": "json",
+    "interval": 60,
+    "tooltip": true
+  }
+}

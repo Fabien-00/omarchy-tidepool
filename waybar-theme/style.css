@@ -1,0 +1,216 @@
+@import "../omarchy/current/theme/waybar.css";
+
+* {
+  border: none;
+  border-radius: 0px;
+  padding: 1px 1.55px;
+  min-height: 0;
+  font-family: 'CaskaydiaMono Nerd Font';
+  font-size: 11px;
+}
+
+window#waybar {
+  background-color: @background;
+  transition-property: background-color;
+  transition-duration: 0.5s;
+  margin-top: 0;
+}
+
+window#waybar.hidden {
+  opacity: 0.5;
+}
+
+.modules-left {
+  margin-left: 4px;
+}
+
+.modules-right {
+  margin-right: 4px;
+}
+
+#workspaces {
+  background-color: @bg1;
+}
+
+#workspaces button {
+  all: initial;
+  min-width: 0;
+  box-shadow: inset 0 -3px transparent;
+  padding: 0px 8px;
+  margin: 2px 0px;
+  border-radius: 4px;
+  background-color: @bg1;
+  color: @dim;
+}
+
+#workspaces button.active {
+  color: @foreground;
+  background-color: @bg2;
+}
+
+#workspaces button:hover {
+  box-shadow: inherit;
+  text-shadow: inherit;
+  color: @foreground;
+  background-color: @bg2;
+}
+
+#workspaces button.urgent {
+  background-color: @bg2;
+  color: @red;
+}
+
+#backlight, #custom-weather, #memory, #mpris, #window, #workspaces, #clock, #custom-clock,
+#tray,
+#cpu,
+#battery,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-omarchy,
+#custom-update,
+#disk,
+#custom-ip-combined,
+#custom-vpn-location,
+#custom-next-meeting,
+#custom-workspace-windows {
+  min-width: 6px;
+  margin: 5 0 5 7.5;
+  padding: 0 10 0 10;
+  border-radius: 4px;
+  background-color: @bg1;
+  color: @foreground;
+}
+
+#clock, #custom-clock {
+  font-family: 'CaskaydiaMono Nerd Font';
+  color: @blue;
+}
+
+#cpu {
+  color: @orange;
+}
+
+#memory {
+  color: @yellow;
+}
+
+#disk {
+  color: @aqua;
+}
+
+#network {
+  color: @green;
+}
+
+#bluetooth {
+  color: @blue;
+}
+
+#pulseaudio {
+  color: @purple;
+}
+
+#battery {
+  color: @green;
+}
+
+#backlight {
+  color: @orange;
+}
+
+#custom-weather {
+  color: @aqua;
+}
+
+#mpris {
+  margin-right: 10px;
+  color: @purple;
+}
+
+#custom-expand-icon {
+  margin-right: 7px;
+}
+
+tooltip {
+  padding: 2px;
+  border-radius: 10px;
+}
+
+#window {
+  background-color: @bg1;
+  color: @grey1;
+}
+
+#custom-workspace-windows {
+  background-color: @bg1;
+  color: @grey1;
+}
+
+#custom-update {
+  font-size: 10px;
+}
+
+#custom-ip-combined {
+  color: @blue;
+}
+
+#custom-vpn-location {
+  color: @green;
+}
+
+#custom-next-meeting {
+  color: @yellow;
+}
+
+#custom-next-meeting.empty {
+  opacity: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#custom-next-meeting.ongoing {
+  color: @red;
+}
+
+#custom-next-meeting.urgent {
+  color: @yellow;
+}
+
+#custom-next-meeting.soon {
+  color: @green;
+}
+
+#custom-omarchy {
+  margin-left: 0px;
+  padding: 0 12 0 8px;
+  color: @green;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+#custom-screenrecording-indicator,
+#custom-idle-indicator,
+#custom-notification-silencing-indicator {
+  min-width: 12px;
+  margin-left: 5px;
+  margin-right: 0;
+  font-size: 10px;
+  padding-bottom: 1px;
+}
+
+#custom-screenrecording-indicator.active {
+  color: @red;
+}
+
+#custom-idle-indicator.active,
+#custom-notification-silencing-indicator.active {
+  color: @red;
+}
+
+window#waybar.empty #window {
+  padding-right: 2.5px;
+}
